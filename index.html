@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d0b">
+<meta name="description" content="Todos os links do kieXtranho em um só lugar.">
+<title>kieXtranho — links</title>
+<style>
+:root{color-scheme:dark;--bg:#090d0b;--panel:#111815;--border:#27362c;--accent:#b9ff73;--muted:#9daaa1;--text:#f1f6ef;font-family:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;color:var(--text);background:radial-gradient(ellipse at 50% 2%,#24452a 0%,#101b15 30%,#090d0b 65%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(#91ed8b08 1px,transparent 1px),linear-gradient(90deg,#91ed8b08 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(#000,transparent 80%)}
+button,a,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.shell{position:relative;max-width:520px;padding:54px 22px 32px;margin:auto}
+.top-actions{display:flex;justify-content:flex-end;gap:8px;height:38px}
+.small-button{display:flex;gap:8px;align-items:center;justify-content:center;background:#0b130fbd;border:1px solid #2b3b30;border-radius:8px;color:var(--muted);font-size:14px;padding:8px 13px;transition:color .2s,border .2s}
+.small-button:hover{color:var(--accent);border-color:var(--accent)} .share-symbol{width:12px;height:12px;display:inline-block;border:1px solid currentColor;border-radius:2px;position:relative}.share-symbol:after{content:"";position:absolute;width:7px;height:7px;top:-5px;right:-5px;background:#111915;border-top:1px solid currentColor;border-right:1px solid currentColor}
+.profile{text-align:center;margin:20px 0 30px}
+.avatar-frame{width:132px;height:132px;position:relative;margin:0 auto 24px;border-radius:50%;background:radial-gradient(circle,#355734,#102519 62%,#111a14 63%);border:1px solid #52744b;box-shadow:0 0 38px #96ff6931;display:grid;place-items:center}
+.avatar-frame:before{content:"";position:absolute;inset:7px;border:1px dashed #819b6a66;border-radius:50%}
+.avatar-frame:after{content:"";position:absolute;bottom:0;left:50%;width:36px;height:4px;background:var(--accent);border-radius:3px;transform:translateX(-50%);box-shadow:0 0 18px #b9ff73}
+.alien{width:70px;height:88px;position:relative;background:linear-gradient(130deg,#c5ff8e 3%,#8ed34c 45%,#4e872b 100%);border:2px solid #d0ff9d;border-radius:48% 48% 51% 51% / 39% 39% 63% 63%;transform:rotate(-8deg);box-shadow:inset -7px -7px 14px #1f4a2359,0 0 24px #a2ec5e66}
+.alien .eye{position:absolute;top:31px;width:24px;height:28px;background:linear-gradient(120deg,#101b12,#050804);border-radius:62% 42% 65% 38%;box-shadow:0 0 0 1px #264c22}
+.eye.left{left:6px;transform:rotate(-25deg)}.eye.right{right:6px;transform:scaleX(-1) rotate(-25deg)}.eye:after{content:"";position:absolute;width:6px;height:9px;top:5px;left:6px;background:#e1ffc1;border-radius:50%;opacity:.72}
+.mouth{position:absolute;left:29px;bottom:13px;width:11px;height:3px;border-radius:50%;background:#294725}
+h1{font-size:clamp(38px,10vw,51px);letter-spacing:-3.7px;line-height:1.05;margin:0;font-weight:900}h1 span{color:var(--accent);text-shadow:0 0 24px #b9ff7344}
+.bio{font-size:16px;color:#acb6ad;margin:14px 0 0;line-height:1.5}
+.link-list{display:grid;gap:11px}
+.link{position:relative;display:flex;align-items:center;text-align:left;gap:15px;min-height:78px;width:100%;padding:13px 16px;background:linear-gradient(105deg,#18221a,#111714);border:1px solid var(--border);border-radius:10px;color:var(--text);text-decoration:none;transition:transform .18s,background .18s,border-color .18s,box-shadow .18s}
+.link:hover{transform:translateY(-2px);border-color:#81b959;background:#1c2b1e;box-shadow:0 8px 24px #05090690}
+.link.primary{border-color:#507b3d;background:linear-gradient(105deg,#263e22,#162319)}
+.icon{width:47px;height:47px;flex:0 0 47px;border:1px solid #3b503b;border-radius:8px;background:#1c2b20;color:var(--accent);display:grid;place-items:center;font-weight:bold;font-size:25px;position:relative}
+.yt:before{content:"";width:25px;height:17px;background:currentColor;border-radius:5px}.yt:after{content:"";position:absolute;border-left:8px solid #1c2b20;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:3px}
+.ig:before{content:"";width:22px;height:22px;border:2px solid currentColor;border-radius:7px}.ig:after{content:"";position:absolute;width:8px;height:8px;border:2px solid currentColor;border-radius:50%;box-shadow:7px -7px 0 -4px currentColor}
+.tt{font-size:31px}.dc{font-size:14px;letter-spacing:-1px}
+.label{flex:1;min-width:0;display:grid;gap:5px}.label strong{font-size:17px;line-height:1.2;letter-spacing:-.25px}.label small{color:var(--muted);font-size:14px;line-height:1.3}
+.link-end{font-size:14px;color:#819280;flex-shrink:0}.link-end.ready{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px #a9fa6b55}
+.footer{text-align:center;margin-top:34px;color:#829186;font:13px/1.5 ui-monospace,Consolas,monospace;letter-spacing:1px}.footer span{color:#a9d694}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,15px);opacity:0;pointer-events:none;z-index:5;padding:12px 18px;border:1px solid #52744b;border-radius:10px;background:#17291b;color:#e3ffcf;max-width:calc(100% - 32px);width:max-content;transition:.2s;font-size:14px}.toast.show{opacity:1;transform:translate(-50%,0)}
+dialog{color:var(--text);background:#111a14;border:1px solid #4b6d45;border-radius:15px;max-width:440px;width:calc(100% - 32px);padding:24px;box-shadow:0 15px 80px #000b}dialog::backdrop{background:#050906ce;backdrop-filter:blur(5px)}dialog h2{margin:0 0 8px;font-size:25px}dialog p{color:var(--muted);font-size:15px;line-height:1.5;margin:0 0 20px}dialog label{display:block;margin:13px 0 6px;font-weight:bold;font-size:14px}dialog input{width:100%;padding:12px;border:1px solid #3b503b;background:#0b110d;border-radius:7px;color:var(--text);font-size:16px}dialog input::placeholder{color:#7e8a80}.dialog-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.action{border:1px solid var(--accent);padding:11px 14px;border-radius:7px;background:var(--accent);color:#14230f;font-weight:700;font-size:14px}.action.secondary{background:transparent;color:var(--accent)}.action.close{background:transparent;border-color:#3b503b;color:var(--muted)}[hidden]{display:none!important}
+@media(max-width:480px){.shell{padding-top:22px}.profile{margin-top:21px}.avatar-frame{width:116px;height:116px}.link{min-height:74px;padding:12px}.link-end{font-size:12px}.top-actions{height:auto}.footer{margin-top:25px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<nav class="top-actions" aria-label="Ações da página">
+<button class="small-button" id="edit" type="button">Editar links</button>
+<button class="small-button" id="share" type="button"><span class="share-symbol" aria-hidden="true"></span> Compartilhar</button>
+</nav>
+<header class="profile">
+<div class="avatar-frame" role="img" aria-label="Símbolo alienígena verde"><div class="alien"><span class="eye left"></span><span class="eye right"></span><span class="mouth"></span></div></div>
+<h1>kie<span>X</span>tranho</h1>
+<p class="bio">Um pouco esquisito. Um pouco diferente.</p>
+</header>
+<section class="link-list" id="links" aria-label="Redes sociais"></section>
+<footer class="footer">© <span>kieXtranho</span></footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog id="editor" aria-labelledby="editor-title">
+<form id="editor-form">
+<h2 id="editor-title">Seus links</h2>
+<p>Adicione os endereços reais das suas redes. Salve a prévia neste navegador ou baixe o HTML pronto para o GitHub Pages.</p>
+<div id="fields"></div>
+<div class="dialog-actions"><button class="action" type="submit">Salvar prévia</button><button class="action secondary" id="download" type="button">Baixar HTML</button><button class="action close" id="close" type="button">Fechar</button></div>
+</form>
+</dialog>
+<script id="profile-config" type="application/json">{"editable":true,"urls":{"youtube":"","tiktok":"","instagram":"","discord":""}}</script>
+<script>
+const items=[
+{id:"youtube",name:"YouTube",description:"Meus vídeos e conteúdos",icon:"yt",glyph:""},
+{id:"tiktok",name:"TikTok",description:"Vídeos rápidos e momentos aleatórios",icon:"tt",glyph:"♪"},
+{id:"instagram",name:"Instagram",description:"Acompanhe meu dia a dia",icon:"ig",glyph:""},
+{id:"discord",name:"Discord",description:"Komunidade extranha",icon:"dc",glyph:"DC"}
+];
+const config=JSON.parse(document.getElementById("profile-config").textContent);
+let urls={...config.urls};const storageKey="kiextranho-links-preview-v1";
+if(config.editable){try{const saved=JSON.parse(localStorage.getItem(storageKey));if(saved)urls={...urls,...saved}}catch{}}
+const $=id=>document.getElementById(id);let timer;
+function notify(message){$("toast").textContent=message;$("toast").classList.add("show");clearTimeout(timer);timer=setTimeout(()=>$("toast").classList.remove("show"),3200)}
+function validURL(value){try{const u=new URL(value);return ["https:","http:"].includes(u.protocol)?u.href:""}catch{return ""}}
+function render(){
+$("links").replaceChildren();$("edit").hidden=!config.editable;
+for(const item of items){const url=validURL(urls[item.id]);if(!url&&!config.editable)continue;
+const el=document.createElement(url?"a":"button");el.className="link"+(item.id==="youtube"?" primary":"");if(url){el.href=url;el.target="_blank";el.rel="noopener noreferrer"}else{el.type="button";el.addEventListener("click",()=>{if(config.editable){openEditor();$("url-"+item.id).focus()}else notify("Link ainda não configurado.")})}
+const icon=document.createElement("span");icon.className="icon "+item.icon;icon.textContent=item.glyph;icon.setAttribute("aria-hidden","true");
+const label=document.createElement("span");label.className="label";const title=document.createElement("strong");title.textContent=item.name;const desc=document.createElement("small");desc.textContent=item.description;label.append(title,desc);const end=document.createElement("span");end.className="link-end"+(url?" ready":"");end.textContent=url?"":"Configurar";end.setAttribute("aria-hidden","true");el.append(icon,label,end);$("links").append(el)}
+}
+$("fields").replaceChildren();
+for(const item of items){const label=document.createElement("label");label.htmlFor="url-"+item.id;label.textContent=item.name;const input=document.createElement("input");input.id=label.htmlFor;input.type="url";input.placeholder="https://…";input.autocomplete="off";$("fields").append(label,input)}
+function openEditor(){for(const item of items)$("url-"+item.id).value=urls[item.id]||"";$("editor").showModal()}
+function readForm(){if(!$("editor-form").reportValidity())return null;const updated={};for(const item of items){const value=$("url-"+item.id).value.trim();if(value&&!validURL(value)){notify("Use um endereço válido que comece com https://.");return null}updated[item.id]=validURL(value)}return updated}
+$("edit").addEventListener("click",openEditor);$("close").addEventListener("click",()=>$("editor").close());$("editor-form").addEventListener("submit",e=>{e.preventDefault();const result=readForm();if(!result)return;urls=result;try{localStorage.setItem(storageKey,JSON.stringify(urls))}catch{}render();$("editor").close();notify("Prévia atualizada neste navegador.")});
+$("download").addEventListener("click",()=>{const result=readForm();if(!result)return;if(!Object.values(result).some(Boolean)){notify("Adicione pelo menos um link antes de baixar.");return}const root=document.documentElement.cloneNode(true);root.querySelector("#profile-config").textContent=JSON.stringify({editable:false,urls:result}).replace(/</g,"\\u003c");root.querySelector("#editor").removeAttribute("open");root.querySelector("#toast").classList.remove("show");root.querySelector("#toast").textContent="";root.querySelector("#links").replaceChildren();root.querySelector("#fields").replaceChildren();const blob=new Blob(["<!doctype html>\n",root.outerHTML],{type:"text/html"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="index.html";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify("HTML pronto para publicar!")});
+$("share").addEventListener("click",async()=>{try{if(navigator.share){await navigator.share({title:"kieXtranho",url:location.href});return}await navigator.clipboard.writeText(location.href);notify("Endereço copiado!")}catch(e){if(e.name!=="AbortError")notify("Copie o endereço pela barra do navegador.")}});
+render();
+</script>
+</body>
+</html>
